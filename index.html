@@ -567,17 +567,17 @@
       </div>
     </section>
 
-    <!-- 6. 活動專區：山西擇法班系列 (四大主題互動分頁切換) -->
+    <!-- 6. 活動專區：山西擇法班系列 (五大主題互動分頁切換) -->
     <section id="activities" class="py-16 md:py-24 bg-zen-sand/60 border-y border-zen-sand">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
           <span class="text-zen-sage font-bold tracking-widest text-sm">SHANXI ZEFA CLASS</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">活動專區：山西擇法班系列</h2>
-          <p class="text-zen-muted mt-3">「擇善固執，法喜充滿」— 透過四大生活化主題，讓修行融入日常飲食、閱讀、助人與自然之中。</p>
+          <p class="text-zen-muted mt-3">「擇善固執，法喜充滿」—透過五大生活化主題，將佛法智慧融入日常閱讀、飲食、助人與自然之中，陪伴彼此在生活中安心修行。</p>
         </div>
 
-        <!-- 四大主題分頁按鈕 (大觸控目標) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <!-- 五大主題分頁按鈕 (大觸控目標) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
           <button onclick="switchZefaTab('book')" id="tab-book" class="zefa-tab p-4 rounded-2xl bg-zen-wood text-white font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
             📖 擇法班讀書會
           </button>
@@ -590,13 +590,16 @@
           <button onclick="switchZefaTab('trip')" id="tab-trip" class="zefa-tab p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
             🌿 擇法班春遊
           </button>
+          <button onclick="switchZefaTab('chanting')" id="tab-chanting" class="zefa-tab col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🙏 臨終助念
+          </button>
         </div>
 
         <!-- 分頁內容展示區 -->
         <div id="zefa-content" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-zen-sand">
           <!-- 預設顯示：讀書會 -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5">
+            <div id="zefa-media-wrap" class="lg:col-span-5">
               <img id="zefa-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=山西擇法班讀書會'" alt="山西擇法班讀書會" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />
             </div>
             <div class="lg:col-span-7 space-y-5">
@@ -817,51 +820,52 @@
               <td class="p-4 text-zen-muted">道親填表後自動寫入道場共用的 Google Sheets，並自動發送 LINE Notify 通知總務與香積組統計便當數量，<strong>完全免費且零學習門檻</strong>。</td>
             </tr>
             <tr>
-              <td class="p-4 font-bold text-zen-wood">主機託管與資安</td>
-              <td class="p-4 font-medium">Vercel / Cloudflare Pages + CDN</td>
-              <td class="p-4 text-zen-muted">免費方案即包含全球 CDN 加速、自動 SSL 憑證（HTTPS）與圖片自動壓縮轉檔（WebP），每年僅需支付網域費用（約 NT$ 500/年）。</td>
+              <td class="p-4 font-bold text-zen-wood">靜態網站託管</td>
+              <td class="p-4 font-medium">Vercel 或 Cloudflare Pages</td>
+              <td class="p-4 text-zen-muted">具備全球 CDN 加速與免費 SSL 安全憑證，高併發不當機，每月維持<strong>零主機租賃費</strong>。</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
-
   </div>
 
-  <!-- 輕量級通知訊息框 (取代 alert()) -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-md">
-    <span class="w-6 h-6 rounded-full bg-zen-sage text-white flex items-center justify-center text-sm font-bold shrink-0">✓</span>
-    <span id="toast-msg" class="text-sm sm:text-base font-medium">操作成功</span>
+  <!-- 提示訊息框 (Toast Notification) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm">
+    <span class="text-zen-gold text-xl">✦</span>
+    <p id="toast-msg" class="text-sm font-medium"></p>
   </div>
 
-  <!-- JavaScript 互動邏輯 -->
+  <!-- =====================================================================
+       互動邏輯腳本 (JavaScript)
+       ===================================================================== -->
   <script>
-    // 1. 切換「網站前端雛形」與「系統架構規劃書」視圖
-    function switchView(view) {
-      const proto = document.getElementById('view-prototype');
-      const blue = document.getElementById('view-blueprint');
+    // 1. 檢視模式切換 (前端雛形 vs 架構規劃書)
+    function switchView(mode) {
+      const protoView = document.getElementById('view-prototype');
+      const blueView = document.getElementById('view-blueprint');
       const btnProto = document.getElementById('btn-prototype');
       const btnBlue = document.getElementById('btn-blueprint');
 
-      if (view === 'prototype') {
-        proto.classList.remove('hidden');
-        blue.classList.add('hidden');
-        btnProto.classList.replace('bg-white/10', 'bg-zen-wood');
-        btnProto.classList.replace('text-gray-200', 'text-white');
-        btnBlue.classList.replace('bg-zen-wood', 'bg-white/10');
-        btnBlue.classList.replace('text-white', 'text-gray-200');
+      if (mode === 'prototype') {
+        protoView.classList.remove('hidden');
+        blueView.classList.add('hidden');
+        btnProto.classList.add('bg-zen-wood', 'text-white');
+        btnProto.classList.remove('bg-white/10', 'text-gray-200');
+        btnBlue.classList.remove('bg-zen-wood', 'text-white');
+        btnBlue.classList.add('bg-white/10', 'text-gray-200');
       } else {
-        proto.classList.add('hidden');
-        blue.classList.remove('hidden');
-        btnBlue.classList.replace('bg-white/10', 'bg-zen-wood');
-        btnBlue.classList.replace('text-gray-200', 'text-white');
-        btnProto.classList.replace('bg-zen-wood', 'bg-white/10');
-        btnProto.classList.replace('text-white', 'text-gray-200');
+        protoView.classList.add('hidden');
+        blueView.classList.remove('hidden');
+        btnBlue.classList.add('bg-zen-wood', 'text-white');
+        btnBlue.classList.remove('bg-white/10', 'text-gray-200');
+        btnProto.classList.remove('bg-zen-wood', 'text-white');
+        btnProto.classList.add('bg-white/10', 'text-gray-200');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 2. 手機版漢堡選單控制
+    // 2. 手機版漢堡選單開關
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
@@ -875,30 +879,22 @@
       }
     }
 
-    // 3. 歷任傳道者與組織架構摺疊面板
-    // 3. 歷任傳道者與組織架構摺疊面板 (已依需求移除該區塊，保留安全檢查)
-    function toggleHistory() {
-      const panel = document.getElementById('history-panel');
-      if (!panel) return;
-      panel.classList.toggle('hidden');
-    }
-
-    // 4. 行事曆分類篩選
-    function filterEvents(category, btnElement) {
+    // 3. 行事曆分類篩選
+    function filterEvents(category, btnEl) {
       const cards = document.querySelectorAll('.event-card');
-      const buttons = document.querySelectorAll('.event-filter-btn');
+      const btns = document.querySelectorAll('.event-filter-btn');
 
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-zen-wood', 'text-white');
-        btn.classList.add('bg-white', 'text-zen-ink');
+      btns.forEach(b => {
+        b.classList.remove('bg-zen-wood', 'text-white');
+        b.classList.add('bg-white', 'text-zen-ink');
       });
-      if (btnElement) {
-        btnElement.classList.remove('bg-white', 'text-zen-ink');
-        btnElement.classList.add('bg-zen-wood', 'text-white');
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'text-zen-ink');
+        btnEl.classList.add('bg-zen-wood', 'text-white');
       }
 
       cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
@@ -906,10 +902,11 @@
       });
     }
 
-    // 5. 山西擇法班四大主題切換資料與邏輯
+    // 4. 山西擇法班五大主題切換資料與邏輯
     const zefaData = {
       book: {
         img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班讀書會',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">佛法研習</span>
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">經典導讀</span>
@@ -927,6 +924,7 @@
       },
       food: {
         img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班香積',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">護持道場</span>
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">香積供養</span>
@@ -941,6 +939,7 @@
       },
       care: {
         img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班關懷',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">念佛關懷</span>
         `,
@@ -954,6 +953,7 @@
       },
       trip: {
         img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班春遊',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-gold/20 text-zen-wood text-sm font-bold">戶外聯誼</span>
         `,
@@ -964,6 +964,38 @@
           </p>
         `,
         metaHtml: ``
+      },
+      chanting: {
+        img: 'https://i.ibb.co/8DgvNYrN/image.png',
+        alt: '臨終助念',
+        badgesHtml: ``,
+        title: '臨終助念',
+        descHtml: `
+          <p>
+            在人臨終或剛往生時，由親友或蓮友在旁持續念佛號，<strong>「幫助提起正念」</strong>，引領往生極樂淨土。
+          </p>
+        `,
+        metaHtml: `
+          <div class="bg-zen-bg rounded-xl p-5 border border-zen-sand space-y-3">
+            <h4 class="font-serif text-lg font-bold text-zen-wood flex items-center gap-2">
+              <span>🪷</span> 核心意義
+            </h4>
+            <ul class="space-y-2.5 text-base text-zen-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-wood/15 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對亡者</span>
+                <span>提起正念與引導往生</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-sage/15 text-zen-sage font-bold text-sm shrink-0 mt-0.5">對家屬</span>
+                <span>撫慰悲傷與轉化哀慟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-gold/20 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對助念者</span>
+                <span>自利利他的修行</span>
+              </li>
+            </ul>
+          </div>
+        `
       }
     };
 
@@ -978,7 +1010,12 @@
       activeTab.classList.remove('bg-white', 'text-zen-ink');
       activeTab.classList.add('bg-zen-wood', 'text-white');
 
-      document.getElementById('zefa-img').src = data.img;
+      const mediaWrap = document.getElementById('zefa-media-wrap');
+      if (data.customMediaHtml) {
+        mediaWrap.innerHTML = data.customMediaHtml;
+      } else {
+        mediaWrap.innerHTML = `<img id="zefa-img" src="${data.img}" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=${encodeURIComponent(data.title)}'" alt="${data.alt || data.title}" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />`;
+      }
       document.getElementById('zefa-badges').innerHTML = data.badgesHtml;
       document.getElementById('zefa-title').textContent = data.title;
       document.getElementById('zefa-desc').innerHTML = data.descHtml;
