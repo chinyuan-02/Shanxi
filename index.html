@@ -63,32 +63,12 @@
 <body class="antialiased selection:bg-zen-wood selection:text-white">
 
   <!-- =====================================================================
-       系統規劃文件切換浮動工具列 (方便檢視：一、網站架構與線框圖 / 二、網站前端雛形)
-       ===================================================================== -->
-  <div class="bg-zen-ink text-white text-sm py-2.5 px-4 sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-zen-gold animate-pulse"></span>
-        <span class="font-medium tracking-wide">山西佈教所｜專案交付檢視模式</span>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="switchView('prototype')" id="btn-prototype" class="px-3.5 py-1.5 rounded-lg bg-zen-wood text-white font-medium transition cursor-pointer">
-          1. 官方網站前端雛形 (RWD)
-        </button>
-        <button onclick="switchView('blueprint')" id="btn-blueprint" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 font-medium transition cursor-pointer">
-          2. 網站架構圖 / 線框圖 / 技術選型書
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       視圖 A：官方網站前端雛形 (HTML + Tailwind CSS + 互動報名系統)
+       官方網站主體 (HTML + Tailwind CSS + 互動功能)
        ===================================================================== -->
   <div id="view-prototype" class="block">
 
     <!-- 1. 頂部導覽列 (單純一層結構、大字級、高對比、手機漢堡選單) -->
-    <header class="bg-zen-card/95 backdrop-blur-md border-b border-zen-sand sticky top-[44px] z-40 shadow-sm">
+    <header class="bg-zen-card/95 backdrop-blur-md border-b border-zen-sand sticky top-0 z-40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <!-- 品牌 Logo 與名稱 -->
@@ -691,145 +671,6 @@
     </footer>
   </div>
 
-
-  <!-- =====================================================================
-       視圖 B：完整網站架構規劃書 (Sitemap / Wireframe / 技術選型與後台方案)
-       ===================================================================== -->
-  <div id="view-blueprint" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-
-    <div class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand">
-      <span class="text-zen-wood font-bold text-sm tracking-widest">ARCHITECTURE & UX SPECIFICATION</span>
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">山西佈教所官方網站：架構規劃與技術建議書</h1>
-      <p class="text-zen-muted mt-3">本文件涵蓋資訊架構（Sitemap）、關鍵頁面線框圖（Wireframe）與低維護成本的志工友善後台方案。</p>
-    </div>
-
-    <!-- 一、網站資訊架構圖 (Sitemap) 與導覽列設計 -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">一、網站資訊架構圖（Sitemap）與導覽列設計</h2>
-      <p class="text-zen-muted">考量受眾包含中高齡長輩與年輕族群，導覽列採用<strong>「扁平化單層設計（最多 6 個主項目 + 1 個行動按鈕）」</strong>，避免多層下拉選單造成手機誤觸或迷失方向。</p>
-
-      <!-- 樹狀架構圖視覺化 -->
-      <div class="bg-zen-bg p-6 rounded-xl font-mono text-sm sm:text-base overflow-x-auto leading-relaxed text-zen-ink">
-        <pre class="whitespace-pre">
-山西佈教所官方網站 (首頁 Home)
-├── 1. 關於我們 (/about)
-│   ├── 歷史沿革與立所宗旨
-│   ├── 歷任傳道者介紹
-│   └── 組織架構與年度展望
-├── 2. 公告與行事曆 (/news-calendar)
-│   ├── 最新道務公告（支援分類篩選）
-│   ├── 互動式月曆／清單檢視（弘法、法會、班別）
-│   └── 活動回顧專區（相簿花絮與法喜紀錄）
-├── 3. 山西佈教所啟蒙班 (/enlightenment)
-│   ├── 課程理念與適合對象說明
-│   ├── 授課講師介紹
-│   └── 季度詳細課表（支援一鍵報名）
-├── 4. 活動專區：山西擇法班 (/activities)
-│   ├── 山西擇法班讀書會（時間、書目、成果）
-│   ├── 山西擇法班香積（蔬食推廣、廚房志工）
-│   ├── 山西擇法班關懷（長者訪視、社區送暖）
-│   └── 山西擇法班春遊（踏青聯誼、行程回顧）
-├── 5. 數位法寶 (/digital-dharma)
-│   ├── 線上講座／法語分享（YouTube 播放清單嵌入）
-│   └── 道場刊物與經書下載（PDF 線上預覽與一鍵下載）
-├── 6. 聯絡與關懷窗口 (/contact)
-│   ├── 交通位置圖（Google Maps 導航與停車資訊）
-│   └── 聯絡電話、LINE 官方帳號與諮詢表單
-└── [CTA 按鈕] 線上報名系統 (/register) ──► 自動彙整至 Google Sheets / 後台
-        </pre>
-      </div>
-    </section>
-
-    <!-- 二、首頁與關鍵分頁版面線框規劃 (Wireframe) -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">二、首頁與關鍵分頁版面線框規劃（Wireframe 說明）</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 首頁 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">1. 首頁（Home）動線規劃</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>Top Bar</strong>：Logo + 6 大核心導覽 +「線上報名」醒目按鈕。</li>
-            <li><strong>Hero 區</strong>：左文右圖（比例 7:5），傳達「人生道理・修身養性」主軸與雙按鈕引導。</li>
-            <li><strong>近期活動快訊（3 欄卡片）</strong>：直接顯示最近 3 場課程/法會，點擊直接帶入報名表單。</li>
-            <li><strong>擇法班四大志業入口</strong>：圖文卡片引導認識讀書會、香積、關懷、春遊。</li>
-            <li><strong>精選法寶預覽</strong>：1 支最新 YouTube 講座 + 2 本熱門 PDF 經書下載。</li>
-          </ul>
-        </div>
-
-        <!-- 啟蒙班 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">2. 啟蒙班分頁（Enlightenment）</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>課程宗旨橫幅</strong>：消除新進道親對宗教的距離感，強調生活化學習。</li>
-            <li><strong>自適應課表區</strong>：桌面版為「日期/主題/大綱/講師」4 欄表格；手機版自動轉為「垂直卡片」，杜絕左右滑動跑版。</li>
-            <li><strong>師資群介紹卡</strong>：圓形頭像 + 專長領域簡介，增加親切與信任感。</li>
-            <li><strong>底部嵌入報名區塊</strong>：閱讀完課表後無需跳轉頁面，直接填寫報名。</li>
-          </ul>
-        </div>
-
-        <!-- 活動專區 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">3. 活動專區：山西擇法班系列</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>頂部 4 宮格頁籤（Tabs）</strong>：讀書會、香積、關懷、春遊，手機版 2x2 排列，按鈕高度 ≥ 48px 方便長輩點擊。</li>
-            <li><strong>主題詳情面板</strong>：左側活動代表圖、右側「成立宗旨 + 固定聚會時間地點 + 報名按鈕」。</li>
-            <li><strong>歷史成果相簿牆</strong>：瀑布流或 3 欄網格展示過往活動照片與心得摘要。</li>
-          </ul>
-        </div>
-
-        <!-- 數位法寶 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">4. 數位法寶（影音與經書）</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>上半部（影音區）</strong>：主播放器（16:9 RWD）+ 右側主題播放清單切換（如：論語選講、修心法語）。</li>
-            <li><strong>下半部（刊物書架）</strong>：卡片式呈現封面縮圖、檔案大小、適讀標籤（如「長輩大字版」），提供「線上預覽」與「一鍵下載」雙按鈕。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 三、技術選型與低維護成本後台方案 -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">三、建議技術選型與道場志工友善後台方案</h2>
-      <p class="text-zen-muted">針對公益道場「預算有限、志工輪值維護、需長輩好操作」的特性，推薦以下<strong>零伺服器維運負擔（Serverless / Jamstack）</strong>架構：</p>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm sm:text-base">
-          <thead>
-            <tr class="bg-zen-sand text-zen-ink">
-              <th class="p-4 font-bold">系統層級</th>
-              <th class="p-4 font-bold">推薦技術方案</th>
-              <th class="p-4 font-bold">選擇理由與對道場的優勢</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zen-sand">
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">前端框架</td>
-              <td class="p-4 font-medium">Next.js (React) + Tailwind CSS</td>
-              <td class="p-4 text-zen-muted">支援靜態網頁生成（SSG），載入極快且天生具備極佳的 SEO 搜尋排名表現；Tailwind 確保手機與平板 RWD 完美適配。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">內容管理後台 (CMS)</td>
-              <td class="p-4 font-medium">Sanity CMS 或 Notion API</td>
-              <td class="p-4 text-zen-muted">介面如同編輯 Word 或貼文，志工無需懂程式即可上架公告、上傳活動相簿與 PDF 刊物，並支援手機拍照直接上傳。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">線上報名與名冊</td>
-              <td class="p-4 font-medium">網頁表單 + Google Apps Script → Google 試算表</td>
-              <td class="p-4 text-zen-muted">道親填表後自動寫入道場共用的 Google Sheets，並自動發送 LINE Notify 通知總務與香積組統計便當數量，<strong>完全免費且零學習門檻</strong>。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">靜態網站託管</td>
-              <td class="p-4 font-medium">Vercel 或 Cloudflare Pages</td>
-              <td class="p-4 text-zen-muted">具備全球 CDN 加速與免費 SSL 安全憑證，高併發不當機，每月維持<strong>零主機租賃費</strong>。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
   <!-- 提示訊息框 (Toast Notification) -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm">
     <span class="text-zen-gold text-xl">✦</span>
@@ -840,32 +681,7 @@
        互動邏輯腳本 (JavaScript)
        ===================================================================== -->
   <script>
-    // 1. 檢視模式切換 (前端雛形 vs 架構規劃書)
-    function switchView(mode) {
-      const protoView = document.getElementById('view-prototype');
-      const blueView = document.getElementById('view-blueprint');
-      const btnProto = document.getElementById('btn-prototype');
-      const btnBlue = document.getElementById('btn-blueprint');
-
-      if (mode === 'prototype') {
-        protoView.classList.remove('hidden');
-        blueView.classList.add('hidden');
-        btnProto.classList.add('bg-zen-wood', 'text-white');
-        btnProto.classList.remove('bg-white/10', 'text-gray-200');
-        btnBlue.classList.remove('bg-zen-wood', 'text-white');
-        btnBlue.classList.add('bg-white/10', 'text-gray-200');
-      } else {
-        protoView.classList.add('hidden');
-        blueView.classList.remove('hidden');
-        btnBlue.classList.add('bg-zen-wood', 'text-white');
-        btnBlue.classList.remove('bg-white/10', 'text-gray-200');
-        btnProto.classList.remove('bg-zen-wood', 'text-white');
-        btnProto.classList.add('bg-white/10', 'text-gray-200');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 2. 手機版漢堡選單開關
+    // 1. 手機版漢堡選單開關
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
