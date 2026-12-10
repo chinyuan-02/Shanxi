@@ -63,32 +63,12 @@
 <body class="antialiased selection:bg-zen-wood selection:text-white">
 
   <!-- =====================================================================
-       系統規劃文件切換浮動工具列 (方便檢視：一、網站架構與線框圖 / 二、網站前端雛形)
-       ===================================================================== -->
-  <div class="bg-zen-ink text-white text-sm py-2.5 px-4 sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-zen-gold animate-pulse"></span>
-        <span class="font-medium tracking-wide">山西佈教所｜專案交付檢視模式</span>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="switchView('prototype')" id="btn-prototype" class="px-3.5 py-1.5 rounded-lg bg-zen-wood text-white font-medium transition cursor-pointer">
-          1. 官方網站前端雛形 (RWD)
-        </button>
-        <button onclick="switchView('blueprint')" id="btn-blueprint" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 font-medium transition cursor-pointer">
-          2. 網站架構圖 / 線框圖 / 技術選型書
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       視圖 A：官方網站前端雛形 (HTML + Tailwind CSS + 互動報名系統)
+       官方網站主體 (HTML + Tailwind CSS + 互動功能)
        ===================================================================== -->
   <div id="view-prototype" class="block">
 
     <!-- 1. 頂部導覽列 (單純一層結構、大字級、高對比、手機漢堡選單) -->
-    <header class="bg-zen-card/95 backdrop-blur-md border-b border-zen-sand sticky top-[44px] z-40 shadow-sm">
+    <header class="bg-zen-card/95 backdrop-blur-md border-b border-zen-sand sticky top-0 z-40 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <!-- 品牌 Logo 與名稱 -->
@@ -567,17 +547,17 @@
       </div>
     </section>
 
-    <!-- 6. 活動專區：山西擇法班系列 (四大主題互動分頁切換) -->
+    <!-- 6. 活動專區：山西擇法班系列 (五大主題互動分頁切換) -->
     <section id="activities" class="py-16 md:py-24 bg-zen-sand/60 border-y border-zen-sand">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
           <span class="text-zen-sage font-bold tracking-widest text-sm">SHANXI ZEFA CLASS</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">活動專區：山西擇法班系列</h2>
-          <p class="text-zen-muted mt-3">「擇善固執，法喜充滿」— 透過四大生活化主題，讓修行融入日常飲食、閱讀、助人與自然之中。</p>
+          <p class="text-zen-muted mt-3">「擇善固執，法喜充滿」—透過五大生活化主題，將佛法智慧融入日常閱讀、飲食、助人與自然之中，陪伴彼此在生活中安心修行。</p>
         </div>
 
-        <!-- 四大主題分頁按鈕 (大觸控目標) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <!-- 五大主題分頁按鈕 (大觸控目標) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
           <button onclick="switchZefaTab('book')" id="tab-book" class="zefa-tab p-4 rounded-2xl bg-zen-wood text-white font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
             📖 擇法班讀書會
           </button>
@@ -590,13 +570,16 @@
           <button onclick="switchZefaTab('trip')" id="tab-trip" class="zefa-tab p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
             🌿 擇法班春遊
           </button>
+          <button onclick="switchZefaTab('chanting')" id="tab-chanting" class="zefa-tab col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🙏 臨終助念
+          </button>
         </div>
 
         <!-- 分頁內容展示區 -->
         <div id="zefa-content" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-zen-sand">
           <!-- 預設顯示：讀書會 -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5">
+            <div id="zefa-media-wrap" class="lg:col-span-5">
               <img id="zefa-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=山西擇法班讀書會'" alt="山西擇法班讀書會" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />
             </div>
             <div class="lg:col-span-7 space-y-5">
@@ -688,180 +671,17 @@
     </footer>
   </div>
 
+  <!-- 提示訊息框 (Toast Notification) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm">
+    <span class="text-zen-gold text-xl">✦</span>
+    <p id="toast-msg" class="text-sm font-medium"></p>
+  </div>
 
   <!-- =====================================================================
-       視圖 B：完整網站架構規劃書 (Sitemap / Wireframe / 技術選型與後台方案)
+       互動邏輯腳本 (JavaScript)
        ===================================================================== -->
-  <div id="view-blueprint" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-
-    <div class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand">
-      <span class="text-zen-wood font-bold text-sm tracking-widest">ARCHITECTURE & UX SPECIFICATION</span>
-      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">山西佈教所官方網站：架構規劃與技術建議書</h1>
-      <p class="text-zen-muted mt-3">本文件涵蓋資訊架構（Sitemap）、關鍵頁面線框圖（Wireframe）與低維護成本的志工友善後台方案。</p>
-    </div>
-
-    <!-- 一、網站資訊架構圖 (Sitemap) 與導覽列設計 -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">一、網站資訊架構圖（Sitemap）與導覽列設計</h2>
-      <p class="text-zen-muted">考量受眾包含中高齡長輩與年輕族群，導覽列採用<strong>「扁平化單層設計（最多 6 個主項目 + 1 個行動按鈕）」</strong>，避免多層下拉選單造成手機誤觸或迷失方向。</p>
-
-      <!-- 樹狀架構圖視覺化 -->
-      <div class="bg-zen-bg p-6 rounded-xl font-mono text-sm sm:text-base overflow-x-auto leading-relaxed text-zen-ink">
-        <pre class="whitespace-pre">
-山西佈教所官方網站 (首頁 Home)
-├── 1. 關於我們 (/about)
-│   ├── 歷史沿革與立所宗旨
-│   ├── 歷任傳道者介紹
-│   └── 組織架構與年度展望
-├── 2. 公告與行事曆 (/news-calendar)
-│   ├── 最新道務公告（支援分類篩選）
-│   ├── 互動式月曆／清單檢視（弘法、法會、班別）
-│   └── 活動回顧專區（相簿花絮與法喜紀錄）
-├── 3. 山西佈教所啟蒙班 (/enlightenment)
-│   ├── 課程理念與適合對象說明
-│   ├── 授課講師介紹
-│   └── 季度詳細課表（支援一鍵報名）
-├── 4. 活動專區：山西擇法班 (/activities)
-│   ├── 山西擇法班讀書會（時間、書目、成果）
-│   ├── 山西擇法班香積（蔬食推廣、廚房志工）
-│   ├── 山西擇法班關懷（長者訪視、社區送暖）
-│   └── 山西擇法班春遊（踏青聯誼、行程回顧）
-├── 5. 數位法寶 (/digital-dharma)
-│   ├── 線上講座／法語分享（YouTube 播放清單嵌入）
-│   └── 道場刊物與經書下載（PDF 線上預覽與一鍵下載）
-├── 6. 聯絡與關懷窗口 (/contact)
-│   ├── 交通位置圖（Google Maps 導航與停車資訊）
-│   └── 聯絡電話、LINE 官方帳號與諮詢表單
-└── [CTA 按鈕] 線上報名系統 (/register) ──► 自動彙整至 Google Sheets / 後台
-        </pre>
-      </div>
-    </section>
-
-    <!-- 二、首頁與關鍵分頁版面線框規劃 (Wireframe) -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">二、首頁與關鍵分頁版面線框規劃（Wireframe 說明）</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- 首頁 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">1. 首頁（Home）動線規劃</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>Top Bar</strong>：Logo + 6 大核心導覽 +「線上報名」醒目按鈕。</li>
-            <li><strong>Hero 區</strong>：左文右圖（比例 7:5），傳達「人生道理・修身養性」主軸與雙按鈕引導。</li>
-            <li><strong>近期活動快訊（3 欄卡片）</strong>：直接顯示最近 3 場課程/法會，點擊直接帶入報名表單。</li>
-            <li><strong>擇法班四大志業入口</strong>：圖文卡片引導認識讀書會、香積、關懷、春遊。</li>
-            <li><strong>精選法寶預覽</strong>：1 支最新 YouTube 講座 + 2 本熱門 PDF 經書下載。</li>
-          </ul>
-        </div>
-
-        <!-- 啟蒙班 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">2. 啟蒙班分頁（Enlightenment）</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>課程宗旨橫幅</strong>：消除新進道親對宗教的距離感，強調生活化學習。</li>
-            <li><strong>自適應課表區</strong>：桌面版為「日期/主題/大綱/講師」4 欄表格；手機版自動轉為「垂直卡片」，杜絕左右滑動跑版。</li>
-            <li><strong>師資群介紹卡</strong>：圓形頭像 + 專長領域簡介，增加親切與信任感。</li>
-            <li><strong>底部嵌入報名區塊</strong>：閱讀完課表後無需跳轉頁面，直接填寫報名。</li>
-          </ul>
-        </div>
-
-        <!-- 活動專區 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">3. 活動專區：山西擇法班系列</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>頂部 4 宮格頁籤（Tabs）</strong>：讀書會、香積、關懷、春遊，手機版 2x2 排列，按鈕高度 ≥ 48px 方便長輩點擊。</li>
-            <li><strong>主題詳情面板</strong>：左側活動代表圖、右側「成立宗旨 + 固定聚會時間地點 + 報名按鈕」。</li>
-            <li><strong>歷史成果相簿牆</strong>：瀑布流或 3 欄網格展示過往活動照片與心得摘要。</li>
-          </ul>
-        </div>
-
-        <!-- 數位法寶 Wireframe -->
-        <div class="border border-zen-sand rounded-xl p-5 bg-zen-bg/50 space-y-2">
-          <h3 class="font-bold text-lg text-zen-ink">4. 數位法寶（影音與經書）</h3>
-          <ul class="text-sm text-zen-muted space-y-1.5 list-disc pl-5">
-            <li><strong>上半部（影音區）</strong>：主播放器（16:9 RWD）+ 右側主題播放清單切換（如：論語選講、修心法語）。</li>
-            <li><strong>下半部（刊物書架）</strong>：卡片式呈現封面縮圖、檔案大小、適讀標籤（如「長輩大字版」），提供「線上預覽」與「一鍵下載」雙按鈕。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 三、技術選型與低維護成本後台方案 -->
-    <section class="bg-white rounded-2xl p-8 shadow-sm border border-zen-sand space-y-6">
-      <h2 class="font-serif text-2xl font-bold text-zen-wood border-b border-zen-sand pb-3">三、建議技術選型與道場志工友善後台方案</h2>
-      <p class="text-zen-muted">針對公益道場「預算有限、志工輪值維護、需長輩好操作」的特性，推薦以下<strong>零伺服器維運負擔（Serverless / Jamstack）</strong>架構：</p>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm sm:text-base">
-          <thead>
-            <tr class="bg-zen-sand text-zen-ink">
-              <th class="p-4 font-bold">系統層級</th>
-              <th class="p-4 font-bold">推薦技術方案</th>
-              <th class="p-4 font-bold">選擇理由與對道場的優勢</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zen-sand">
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">前端框架</td>
-              <td class="p-4 font-medium">Next.js (React) + Tailwind CSS</td>
-              <td class="p-4 text-zen-muted">支援靜態網頁生成（SSG），載入極快且天生具備極佳的 SEO 搜尋排名表現；Tailwind 確保手機與平板 RWD 完美適配。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">內容管理後台 (CMS)</td>
-              <td class="p-4 font-medium">Sanity CMS 或 Notion API</td>
-              <td class="p-4 text-zen-muted">介面如同編輯 Word 或貼文，志工無需懂程式即可上架公告、上傳活動相簿與 PDF 刊物，並支援手機拍照直接上傳。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">線上報名與名冊</td>
-              <td class="p-4 font-medium">網頁表單 + Google Apps Script → Google 試算表</td>
-              <td class="p-4 text-zen-muted">道親填表後自動寫入道場共用的 Google Sheets，並自動發送 LINE Notify 通知總務與香積組統計便當數量，<strong>完全免費且零學習門檻</strong>。</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold text-zen-wood">主機託管與資安</td>
-              <td class="p-4 font-medium">Vercel / Cloudflare Pages + CDN</td>
-              <td class="p-4 text-zen-muted">免費方案即包含全球 CDN 加速、自動 SSL 憑證（HTTPS）與圖片自動壓縮轉檔（WebP），每年僅需支付網域費用（約 NT$ 500/年）。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- 輕量級通知訊息框 (取代 alert()) -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-md">
-    <span class="w-6 h-6 rounded-full bg-zen-sage text-white flex items-center justify-center text-sm font-bold shrink-0">✓</span>
-    <span id="toast-msg" class="text-sm sm:text-base font-medium">操作成功</span>
-  </div>
-
-  <!-- JavaScript 互動邏輯 -->
   <script>
-    // 1. 切換「網站前端雛形」與「系統架構規劃書」視圖
-    function switchView(view) {
-      const proto = document.getElementById('view-prototype');
-      const blue = document.getElementById('view-blueprint');
-      const btnProto = document.getElementById('btn-prototype');
-      const btnBlue = document.getElementById('btn-blueprint');
-
-      if (view === 'prototype') {
-        proto.classList.remove('hidden');
-        blue.classList.add('hidden');
-        btnProto.classList.replace('bg-white/10', 'bg-zen-wood');
-        btnProto.classList.replace('text-gray-200', 'text-white');
-        btnBlue.classList.replace('bg-zen-wood', 'bg-white/10');
-        btnBlue.classList.replace('text-white', 'text-gray-200');
-      } else {
-        proto.classList.add('hidden');
-        blue.classList.remove('hidden');
-        btnBlue.classList.replace('bg-white/10', 'bg-zen-wood');
-        btnBlue.classList.replace('text-gray-200', 'text-white');
-        btnProto.classList.replace('bg-zen-wood', 'bg-white/10');
-        btnProto.classList.replace('text-white', 'text-gray-200');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 2. 手機版漢堡選單控制
+    // 1. 手機版漢堡選單開關
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
@@ -875,30 +695,22 @@
       }
     }
 
-    // 3. 歷任傳道者與組織架構摺疊面板
-    // 3. 歷任傳道者與組織架構摺疊面板 (已依需求移除該區塊，保留安全檢查)
-    function toggleHistory() {
-      const panel = document.getElementById('history-panel');
-      if (!panel) return;
-      panel.classList.toggle('hidden');
-    }
-
-    // 4. 行事曆分類篩選
-    function filterEvents(category, btnElement) {
+    // 3. 行事曆分類篩選
+    function filterEvents(category, btnEl) {
       const cards = document.querySelectorAll('.event-card');
-      const buttons = document.querySelectorAll('.event-filter-btn');
+      const btns = document.querySelectorAll('.event-filter-btn');
 
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-zen-wood', 'text-white');
-        btn.classList.add('bg-white', 'text-zen-ink');
+      btns.forEach(b => {
+        b.classList.remove('bg-zen-wood', 'text-white');
+        b.classList.add('bg-white', 'text-zen-ink');
       });
-      if (btnElement) {
-        btnElement.classList.remove('bg-white', 'text-zen-ink');
-        btnElement.classList.add('bg-zen-wood', 'text-white');
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'text-zen-ink');
+        btnEl.classList.add('bg-zen-wood', 'text-white');
       }
 
       cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
@@ -906,10 +718,11 @@
       });
     }
 
-    // 5. 山西擇法班四大主題切換資料與邏輯
+    // 4. 山西擇法班五大主題切換資料與邏輯
     const zefaData = {
       book: {
         img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班讀書會',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">佛法研習</span>
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">經典導讀</span>
@@ -927,6 +740,7 @@
       },
       food: {
         img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班香積',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">護持道場</span>
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">香積供養</span>
@@ -941,6 +755,7 @@
       },
       care: {
         img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班關懷',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">念佛關懷</span>
         `,
@@ -954,6 +769,7 @@
       },
       trip: {
         img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班春遊',
         badgesHtml: `
           <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-gold/20 text-zen-wood text-sm font-bold">戶外聯誼</span>
         `,
@@ -964,6 +780,38 @@
           </p>
         `,
         metaHtml: ``
+      },
+      chanting: {
+        img: 'https://i.ibb.co/8DgvNYrN/image.png',
+        alt: '臨終助念',
+        badgesHtml: ``,
+        title: '臨終助念',
+        descHtml: `
+          <p>
+            在人臨終或剛往生時，由親友或蓮友在旁持續念佛號，<strong>「幫助提起正念」</strong>，引領往生極樂淨土。
+          </p>
+        `,
+        metaHtml: `
+          <div class="bg-zen-bg rounded-xl p-5 border border-zen-sand space-y-3">
+            <h4 class="font-serif text-lg font-bold text-zen-wood flex items-center gap-2">
+              <span>🪷</span> 核心意義
+            </h4>
+            <ul class="space-y-2.5 text-base text-zen-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-wood/15 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對亡者</span>
+                <span>提起正念與引導往生</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-sage/15 text-zen-sage font-bold text-sm shrink-0 mt-0.5">對家屬</span>
+                <span>撫慰悲傷與轉化哀慟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-gold/20 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對助念者</span>
+                <span>自利利他的修行</span>
+              </li>
+            </ul>
+          </div>
+        `
       }
     };
 
@@ -978,7 +826,12 @@
       activeTab.classList.remove('bg-white', 'text-zen-ink');
       activeTab.classList.add('bg-zen-wood', 'text-white');
 
-      document.getElementById('zefa-img').src = data.img;
+      const mediaWrap = document.getElementById('zefa-media-wrap');
+      if (data.customMediaHtml) {
+        mediaWrap.innerHTML = data.customMediaHtml;
+      } else {
+        mediaWrap.innerHTML = `<img id="zefa-img" src="${data.img}" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=${encodeURIComponent(data.title)}'" alt="${data.alt || data.title}" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />`;
+      }
       document.getElementById('zefa-badges').innerHTML = data.badgesHtml;
       document.getElementById('zefa-title').textContent = data.title;
       document.getElementById('zefa-desc').innerHTML = data.descHtml;
